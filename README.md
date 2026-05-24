@@ -6,6 +6,8 @@ Ambiente local de treino para exercícios de memória virtual da Prova 2 de INF4
 
 [Abrir notebook no Google Colab](https://colab.research.google.com/github/LucasMGcode/treino-memoria-virtual/blob/main/notebooks/treino_memoria_virtual_p2.ipynb)
 
+Ao abrir pelo Colab, execute primeiro a célula **Configuração do ambiente**. Ela clona este repositório em `/content/treino-memoria-virtual` para disponibilizar `src/`, `assets/` e os SVGs usados pelo notebook.
+
 ## Conteúdo
 
 - `notebooks/treino_memoria_virtual_p2.ipynb`: notebook principal de estudo.
@@ -17,10 +19,10 @@ Ambiente local de treino para exercícios de memória virtual da Prova 2 de INF4
 
 O notebook inclui uma seção com células `#@title` para uso no Colab:
 
-- gerar uma questão por tipo de exercício;
+- gerar uma questão por tipo de exercício, com o código recolhível;
 - variar o `seed` para criar novos cenários;
-- esconder o código durante a tentativa;
-- revelar o gabarito depois da resolução no papel.
+- esconder o gabarito durante a tentativa;
+- revelar o gabarito marcando `mostrar_gabarito`.
 
 Os geradores são autorais e reproduzem os tipos de questão do material, sem copiar o código bruto do Colab original.
 
