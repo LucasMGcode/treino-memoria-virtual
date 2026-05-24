@@ -2,6 +2,10 @@
 
 Ambiente local de treino para exercícios de memória virtual da Prova 2 de INF450.
 
+## Abrir no Colab
+
+[Abrir notebook no Google Colab](https://colab.research.google.com/github/LucasMGcode/treino-memoria-virtual/blob/main/notebooks/treino_memoria_virtual_p2.ipynb)
+
 ## Conteúdo
 
 - `notebooks/treino_memoria_virtual_p2.ipynb`: notebook principal de estudo.
