@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from math import ceil, log2
+import random
 from typing import Dict
 
 KB = 2**10
@@ -232,3 +233,280 @@ def two_level_for_data_pages_colab_l1(
         "l1_frames": l1_frames,
         "total_table_frames": l1_frames + l2_tables,
     }
+
+
+def format_size(value: int) -> str:
+    units = [(GB, "GB"), (MB, "MB"), (KB, "KB")]
+    for factor, suffix in units:
+        if value >= factor and value % factor == 0:
+            return f"{value // factor} {suffix}"
+    return f"{value} bytes"
+
+
+def format_hex(value: int) -> str:
+    return f"0x{value:X}"
+
+
+def _markdown_table(rows: list[tuple[str, object]]) -> str:
+    body = "\n".join(f"| {name} | `{value}` |" for name, value in rows)
+    return "| Campo | Valor |\n|---|---:|\n" + body
+
+
+def _rng(seed: int | None) -> random.Random:
+    return random.Random(seed)
+
+
+def _pick_valid_basic(r: random.Random) -> tuple[int, int, int]:
+    virtual_sizes = [256 * MB, 512 * MB, 1 * GB, 2 * GB, 4 * GB, 8 * GB, 16 * GB, 32 * GB, 128 * GB]
+    physical_sizes = [4 * MB, 8 * MB, 16 * MB, 32 * MB, 64 * MB, 128 * MB, 512 * MB]
+    page_sizes = [256, 512, 1 * KB, 2 * KB, 4 * KB, 8 * KB]
+    cases: list[tuple[int, int, int]] = []
+    for v in virtual_sizes:
+        for ph in physical_sizes:
+            for p in page_sizes:
+                if p <= ph and p <= v:
+                    try:
+                        table = one_level_table(v, ph, p)
+                    except ValueError:
+                        continue
+                    if table["table_frames"] < table["physical_frames"]:
+                        cases.append((v, ph, p))
+    return r.choice(cases)
+
+
+def _question_payload(kind: str, statement: str, solution_rows: list[tuple[str, object]], formula: str = "") -> Dict[str, object]:
+    solution = _markdown_table(solution_rows)
+    if formula:
+        solution = formula.rstrip() + "\n\n" + solution
+    return {
+        "tipo": kind,
+        "enunciado_md": statement,
+        "gabarito_md": solution,
+        "campos": dict(solution_rows),
+    }
+
+
+def training_question_one_level_table(seed: int | None = None) -> Dict[str, object]:
+    r = _rng(seed)
+    virtual_size, physical_size, page_size = _pick_valid_basic(r)
+    ans = one_level_table(virtual_size, physical_size, page_size)
+    statement = f"""## Questão gerada - Tabela de páginas com 1 nível
+
+Calcule o tamanho da tabela de páginas.
+
+```text
+Memória virtual: {format_size(virtual_size)}
+Memória física: {format_size(physical_size)}
+Tamanho da página: {format_size(page_size)}
+Paginação: 1 nível
+```
+
+Preencha: bits virtuais, bits físicos, offset, bits da página virtual, bits da moldura, tamanho do ponteiro, tamanho da tabela em bytes e em molduras.
+"""
+    rows = [
+        ("bits virtuais", ans["virtual_bits"]),
+        ("bits físicos", ans["physical_bits"]),
+        ("offset", ans["offset_bits"]),
+        ("bits da página virtual", ans["virtual_page_bits"]),
+        ("bits da moldura física", ans["frame_bits"]),
+        ("páginas virtuais", ans["virtual_pages"]),
+        ("molduras físicas", ans["physical_frames"]),
+        ("tamanho do ponteiro", f'{ans["pointer_size"]} bytes'),
+        ("tamanho da tabela", f'{ans["table_bytes"]} bytes'),
+        ("tabela em molduras", ans["table_frames"]),
+    ]
+    formula = """```text
+offset = log2(tamanho da página)
+páginas virtuais = memória virtual / tamanho da página
+tabela em bytes = páginas virtuais * tamanho do ponteiro
+tabela em molduras = ceil(tabela em bytes / tamanho da página)
+```"""
+    return _question_payload("tabela_1_nivel", statement, rows, formula)
+
+
+def training_question_one_level_translation(seed: int | None = None) -> Dict[str, object]:
+    r = _rng(seed)
+    virtual_size, physical_size, page_size = _pick_valid_basic(r)
+    table = one_level_table(virtual_size, physical_size, page_size)
+    max_page = min(table["virtual_pages"] - 1, 4095)
+    virtual_page = r.randint(1, max_page)
+    offset = r.randint(0, page_size - 1)
+    address = virtual_page * page_size + offset
+    ans = translate_one_level(virtual_size, physical_size, page_size, address)
+    statement = f"""## Questão gerada - Tradução com tabela de 1 nível
+
+Separe o endereço virtual em página e offset. Depois calcule o primeiro acesso físico à tabela e o segundo acesso físico ao dado.
+
+```text
+Memória virtual: {format_size(virtual_size)}
+Memória física: {format_size(physical_size)}
+Tamanho da página: {format_size(page_size)}
+Endereço virtual: {format_hex(address)}
+Base física da tabela: 0
+Primeira moldura livre: logo após a tabela
+```
+"""
+    rows = [
+        ("página virtual", format_hex(ans["virtual_page"])),
+        ("offset", format_hex(ans["offset"])),
+        ("tamanho do ponteiro", f'{ans["pointer_size"]} bytes'),
+        ("molduras ocupadas pela tabela", ans["table_frames"]),
+        ("primeiro acesso físico", format_hex(ans["first_address"])),
+        ("moldura física alocada", ans["allocated_frame"]),
+        ("segundo acesso físico", format_hex(ans["second_address"])),
+    ]
+    formula = """```text
+página virtual = endereço virtual // tamanho da página
+offset = endereço virtual % tamanho da página
+primeiro acesso = base da tabela + página virtual * tamanho do ponteiro
+moldura alocada = primeira moldura livre
+segundo acesso = moldura alocada * tamanho da página + offset
+```"""
+    return _question_payload("traducao_1_nivel", statement, rows, formula)
+
+
+def training_question_two_level_full(seed: int | None = None) -> Dict[str, object]:
+    r = _rng(seed)
+    virtual_size, physical_size, page_size = _pick_valid_basic(r)
+    ans = two_level_full_virtual(virtual_size, physical_size, page_size)
+    statement = f"""## Questão gerada - Paginação em 2 níveis cobrindo o espaço virtual
+
+Calcule o número mínimo de molduras ocupadas pelas tabelas de página em 2 níveis.
+
+```text
+Memória virtual: {format_size(virtual_size)}
+Memória física: {format_size(physical_size)}
+Tamanho da página: {format_size(page_size)}
+Cada tabela L2 ocupa 1 moldura
+```
+"""
+    rows = [
+        ("bits virtuais", ans["virtual_bits"]),
+        ("bits físicos", ans["physical_bits"]),
+        ("offset", ans["offset_bits"]),
+        ("bits da moldura física", ans["frame_bits"]),
+        ("tamanho do ponteiro", f'{ans["pointer_size"]} bytes'),
+        ("entradas por L2", ans["entries_per_l2"]),
+        ("bits do segundo nível", ans["second_level_bits"]),
+        ("bits do primeiro nível", ans["first_level_bits"]),
+        ("molduras L2", ans["l2_frames"]),
+        ("molduras L1", ans["l1_frames"]),
+        ("total de molduras da tabela", ans["total_table_frames"]),
+    ]
+    formula = """```text
+entradas por L2 = tamanho da página / tamanho do ponteiro
+bits L2 = log2(entradas por L2)
+bits L1 = bits da página virtual - bits L2
+molduras L2 = ceil(páginas virtuais / entradas por L2)
+molduras L1 = ceil((molduras L2 * ponteiro) / tamanho da página)
+```"""
+    return _question_payload("dois_niveis_total", statement, rows, formula)
+
+
+def training_question_two_level_data_pages(seed: int | None = None) -> Dict[str, object]:
+    r = _rng(seed)
+    virtual_size, physical_size, page_size = _pick_valid_basic(r)
+    base = basic_fields(virtual_size, physical_size, page_size)
+    entries_per_l2 = page_size // base.pointer_size
+    multiples = [1, 2, 3, 4, 6, 8]
+    data_pages = min(base.virtual_pages, entries_per_l2 * r.choice(multiples))
+    ans = two_level_for_data_pages(virtual_size, physical_size, page_size, data_pages)
+    statement = f"""## Questão gerada - X páginas de dados em 2 níveis
+
+Calcule o número mínimo de molduras ocupadas pelas tabelas para mapear apenas as páginas de dados informadas.
+
+```text
+Páginas de dados: {data_pages}
+Memória virtual: {format_size(virtual_size)}
+Memória física: {format_size(physical_size)}
+Tamanho da página: {format_size(page_size)}
+Cada tabela L2 ocupa 1 moldura
+Modelo: L1 sob demanda
+```
+"""
+    rows = [
+        ("bits virtuais", ans["virtual_bits"]),
+        ("bits físicos", ans["physical_bits"]),
+        ("offset", ans["offset_bits"]),
+        ("bits da moldura física", ans["frame_bits"]),
+        ("tamanho do ponteiro", f'{ans["pointer_size"]} bytes'),
+        ("entradas por L2", ans["entries_per_l2"]),
+        ("bits do segundo nível", ans["second_level_bits"]),
+        ("bits do primeiro nível", ans["first_level_bits"]),
+        ("molduras L2", ans["l2_frames"]),
+        ("molduras L1", ans["l1_frames"]),
+        ("total de molduras da tabela", ans["total_table_frames"]),
+    ]
+    formula = """```text
+molduras L2 = ceil(páginas de dados / entradas por L2)
+bytes da L1 = molduras L2 * tamanho do ponteiro
+molduras L1 = max(1, ceil(bytes da L1 / tamanho da página))
+total = molduras L1 + molduras L2
+```"""
+    return _question_payload("dois_niveis_x_paginas", statement, rows, formula)
+
+
+def training_question_max_data(seed: int | None = None) -> Dict[str, object]:
+    r = _rng(seed)
+    cases = [
+        (8 * GB, 64 * MB, 1 * KB),
+        (16 * GB, 128 * MB, 2 * KB),
+        (32 * GB, 128 * MB, 2 * KB),
+        (128 * GB, 512 * MB, 4 * KB),
+    ]
+    virtual_size, physical_size, page_size = r.choice(cases)
+    ans = two_level_max_data_colab(virtual_size, physical_size, page_size)
+    statement = f"""## Questão gerada - Máximo de dados com mínimo de ponteiros
+
+Calcule quantas molduras de tabela são necessárias e quantas páginas de dados cabem, seguindo a convenção do Colab: L1 dimensionada pelo espaço virtual possível.
+
+```text
+Memória virtual: {format_size(virtual_size)}
+Memória física: {format_size(physical_size)}
+Tamanho da página: {format_size(page_size)}
+Paginação: 2 níveis
+Convenção: L1 completa pelo espaço virtual
+```
+"""
+    rows = [
+        ("molduras físicas totais", ans["physical_frames"]),
+        ("tamanho do ponteiro", f'{ans["pointer_size"]} bytes'),
+        ("entradas por L2", ans["entries_per_l2"]),
+        ("pacote completo", f'{ans["package_size"]} molduras'),
+        ("first", f'{ans["first"]} bytes'),
+        ("frames_L1", ans["frames_L1"]),
+        ("free_page", ans["free_page"]),
+        ("complete", ans["complete"]),
+        ("remain", ans["remain"]),
+        ("last", ans["last"]),
+        ("total", f'{ans["total"]} molduras de tabela'),
+        ("pages", f'{ans["pages"]} páginas de dados'),
+    ]
+    formula = """```text
+first = tamanho da L1 em bytes
+frames_L1 = ceil(first / tamanho da página)
+free_page = molduras físicas - frames_L1
+pacote completo = 1 L2 + entradas_por_L2 dados
+complete = free_page // pacote completo
+remain = free_page % pacote completo - 1
+last = 1 se remain > 0
+total = frames_L1 + complete + last
+pages = complete * entradas_por_L2 + remain
+```"""
+    return _question_payload("maximo_dados", statement, rows, formula)
+
+
+TIPOS_QUESTAO_TREINO = {
+    "Exercício 1 - tabela de 1 nível": training_question_one_level_table,
+    "Exercício 2 - tradução com 1 nível": training_question_one_level_translation,
+    "Exercício 3 - dois níveis cobrindo virtual": training_question_two_level_full,
+    "Exercício 4 - X páginas de dados": training_question_two_level_data_pages,
+    "Exercício 5 - máximo de dados": training_question_max_data,
+}
+
+
+def gerar_questao(tipo: str, seed: int | None = None) -> Dict[str, object]:
+    if tipo not in TIPOS_QUESTAO_TREINO:
+        valid = ", ".join(TIPOS_QUESTAO_TREINO)
+        raise ValueError(f"Tipo inválido: {tipo}. Use um destes: {valid}")
+    return TIPOS_QUESTAO_TREINO[tipo](seed)
