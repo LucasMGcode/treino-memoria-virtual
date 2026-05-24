@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900" role="img" aria-labelledby="title desc">
+  <title id="title">Memória virtual: tabela de páginas em molduras</title>
+  <desc id="desc">Diagrama didatico mostrando bits de endereço, tamanho da tabela de páginas, ocupação inicial da memória física e primeira moldura livre.</desc>
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fbff"/>
+      <stop offset="100%" stop-color="#eef5ff"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#f4f8ff" stop-opacity="0.92"/>
+    </linearGradient>
+    <linearGradient id="tableGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ff6b6b"/>
+      <stop offset="100%" stop-color="#ffb0b0"/>
+    </linearGradient>
+    <linearGradient id="freeGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2f80ed"/>
+      <stop offset="100%" stop-color="#8ec5ff"/>
+    </linearGradient>
+    <linearGradient id="dataGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e8f2ff"/>
+      <stop offset="100%" stop-color="#ffffff"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#1b3a57" flood-opacity="0.14"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#255f99"/>
+    </marker>
+    <style>
+      .title { font: 700 34px Georgia, serif; fill: #102033; }
+      .subtitle { font: 500 18px Arial, sans-serif; fill: #476070; }
+      .section { font: 700 20px Arial, sans-serif; fill: #17324d; }
+      .label { font: 600 15px Arial, sans-serif; fill: #274159; }
+      .small { font: 500 13px Arial, sans-serif; fill: #4e6376; }
+      .mono { font: 700 18px 'DejaVu Sans Mono', Consolas, monospace; fill: #102033; }
+      .mono-small { font: 700 14px 'DejaVu Sans Mono', Consolas, monospace; fill: #23374a; }
+      .red { fill: #d93025; }
+      .blue { fill: #1464b4; }
+      .green { fill: #137333; }
+      .muted { fill: #6d7f8f; }
+      .panel { fill: url(#panel); stroke: #d7e4f2; stroke-width: 1.5; filter: url(#shadow); }
+      .chip { fill: #ffffff; stroke: #d2e2f0; stroke-width: 1.4; }
+      .field { stroke: #17324d; stroke-width: 2; fill: #ffffff; }
+      .field-red { stroke: #e03131; stroke-width: 2.6; fill: #fff5f5; }
+      .field-blue { stroke: #1d70c9; stroke-width: 2.6; fill: #f0f7ff; }
+      .arrow { stroke: #255f99; stroke-width: 2.8; fill: none; marker-end: url(#arrow); }
+      .arrow-soft { stroke: #7aa7d9; stroke-width: 2.2; fill: none; marker-end: url(#arrow); stroke-dasharray: 8 8; }
+    </style>
+  </defs>
+
+  <rect width="1400" height="900" fill="url(#bg)"/>
+
+  <text x="64" y="56" class="title">Memória virtual: por que a tabela ocupa molduras?</text>
+  <text x="64" y="86" class="subtitle">Exemplo: virtual 1 GB, física 16 MB, página 4 KB, endereço virtual 0x1E3FD</text>
+
+  <!-- Left panel: bit split -->
+  <rect x="48" y="122" width="405" height="304" rx="28" class="panel"/>
+  <text x="80" y="164" class="section">1. Separar os campos</text>
+
+  <text x="80" y="206" class="label">Endereço virtual</text>
+  <text x="296" y="206" class="mono-small muted">1 GB = 2^30 bytes</text>
+  <rect x="80" y="224" width="300" height="58" rx="16" class="field"/>
+  <line x1="260" y1="224" x2="260" y2="282" stroke="#17324d" stroke-width="2"/>
+  <text x="162" y="258" text-anchor="middle" class="mono">18</text>
+  <text x="320" y="258" text-anchor="middle" class="mono">12</text>
+  <text x="162" y="304" text-anchor="middle" class="small">página virtual</text>
+  <text x="320" y="304" text-anchor="middle" class="small">offset</text>
+
+  <text x="80" y="350" class="label">Endereço físico</text>
+  <text x="296" y="350" class="mono-small muted">16 MB = 2^24 bytes</text>
+  <rect x="80" y="368" width="300" height="58" rx="16" class="field-red"/>
+  <line x1="230" y1="368" x2="230" y2="426" stroke="#e03131" stroke-width="2.6"/>
+  <text x="154" y="402" text-anchor="middle" class="mono red">12</text>
+  <text x="305" y="402" text-anchor="middle" class="mono red">12</text>
+  <text x="154" y="448" text-anchor="middle" class="small">moldura</text>
+  <text x="305" y="448" text-anchor="middle" class="small">offset</text>
+
+  <!-- Center panel: calculations -->
+  <rect x="486" y="122" width="420" height="304" rx="28" class="panel"/>
+  <text x="520" y="164" class="section">2. Calcular tabela</text>
+
+  <rect x="520" y="188" width="350" height="54" rx="16" class="chip"/>
+  <text x="540" y="212" class="small">Páginas virtuais</text>
+  <text x="540" y="234" class="mono-small">2^30 / 2^12 = 2^18 páginas</text>
+
+  <rect x="520" y="258" width="350" height="54" rx="16" class="chip"/>
+  <text x="540" y="282" class="small">Ponteiro para moldura</text>
+  <text x="540" y="304" class="mono-small">12 bits de moldura =&gt; 2 bytes</text>
+
+  <rect x="520" y="328" width="350" height="72" rx="16" class="chip"/>
+  <text x="540" y="352" class="small">Tamanho da tabela</text>
+  <text x="540" y="374" class="mono-small">2^18 * 2 = 2^19 bytes = 512 KB</text>
+  <text x="540" y="394" class="mono-small red">512 KB / 4 KB = 128 molduras</text>
+
+  <!-- Right panel: physical memory -->
+  <rect x="940" y="122" width="410" height="660" rx="28" class="panel"/>
+  <text x="974" y="164" class="section">3. Memória física em molduras</text>
+  <text x="974" y="192" class="small">16 MB / 4 KB = 4096 molduras físicas</text>
+
+  <rect x="1030" y="226" width="150" height="490" rx="34" fill="url(#dataGrad)" stroke="#17324d" stroke-width="2.2"/>
+  <text x="1105" y="212" text-anchor="middle" class="small">Memória física</text>
+
+  <!-- Table area scaled as a visible top area -->
+  <rect x="1048" y="246" width="114" height="96" rx="18" fill="url(#tableGrad)" stroke="#d93025" stroke-width="3"/>
+  <text x="1105" y="279" text-anchor="middle" class="mono-small" fill="#ffffff">tabela</text>
+  <text x="1105" y="302" text-anchor="middle" class="mono-small" fill="#ffffff">frames 0-127</text>
+  <text x="1105" y="325" text-anchor="middle" class="mono-small" fill="#ffffff">128</text>
+
+  <!-- First free frame -->
+  <rect x="1048" y="366" width="114" height="46" rx="12" fill="url(#freeGrad)" stroke="#1464b4" stroke-width="3"/>
+  <text x="1105" y="394" text-anchor="middle" class="mono-small" fill="#ffffff">frame 128</text>
+
+  <rect x="1048" y="438" width="114" height="238" rx="18" fill="#ffffff" stroke="#b7cce0" stroke-width="2" stroke-dasharray="8 8"/>
+  <text x="1105" y="552" text-anchor="middle" class="mono-small muted">dados</text>
+  <text x="1105" y="576" text-anchor="middle" class="mono-small muted">129-4095</text>
+
+  <line x1="1200" y1="246" x2="1200" y2="342" stroke="#d93025" stroke-width="3"/>
+  <text x="1218" y="290" class="small red">area reservada</text>
+  <text x="1218" y="310" class="small red">para a tabela</text>
+
+  <line x1="1200" y1="366" x2="1200" y2="412" stroke="#1464b4" stroke-width="3"/>
+  <text x="1218" y="386" class="small blue">primeira</text>
+  <text x="1218" y="406" class="small blue">moldura livre</text>
+
+  <!-- Bottom panel: address translation -->
+  <rect x="48" y="468" width="858" height="314" rx="28" class="panel"/>
+  <text x="80" y="510" class="section">4. Aplicando no endereço 0x1E3FD</text>
+
+  <rect x="80" y="538" width="248" height="72" rx="18" class="chip"/>
+  <text x="104" y="566" class="small">Endereço virtual</text>
+  <text x="104" y="592" class="mono">0x1E3FD</text>
+
+  <path d="M328 574 C370 574, 382 574, 424 574" class="arrow"/>
+
+  <rect x="424" y="538" width="330" height="72" rx="18" class="field-blue"/>
+  <line x1="572" y1="538" x2="572" y2="610" stroke="#1d70c9" stroke-width="2.6"/>
+  <text x="498" y="568" text-anchor="middle" class="small">página</text>
+  <text x="498" y="594" text-anchor="middle" class="mono blue">0x1E</text>
+  <text x="662" y="568" text-anchor="middle" class="small">offset</text>
+  <text x="662" y="594" text-anchor="middle" class="mono blue">0x3FD</text>
+
+  <path d="M498 610 C498 645, 162 632, 162 676" class="arrow-soft"/>
+  <rect x="80" y="676" width="330" height="72" rx="18" class="chip"/>
+  <text x="104" y="704" class="small">1º acesso: consultar tabela</text>
+  <text x="104" y="730" class="mono-small">0 + 0x1E * 2 = 0x3C</text>
+
+  <path d="M410 712 C452 712, 462 712, 504 712" class="arrow"/>
+  <rect x="504" y="676" width="170" height="72" rx="18" class="chip"/>
+  <text x="526" y="704" class="small">Entrada aponta</text>
+  <text x="526" y="730" class="mono-small blue">frame 0x80</text>
+
+  <path d="M674 712 C704 712, 714 712, 744 712" class="arrow"/>
+  <rect x="744" y="676" width="146" height="72" rx="18" class="chip"/>
+  <text x="766" y="704" class="small">Offset copiado</text>
+  <text x="766" y="730" class="mono-small blue">0x3FD</text>
+
+  <path d="M816 676 C816 646, 750 635, 662 610" class="arrow-soft"/>
+  <rect x="504" y="770" width="386" height="72" rx="18" class="chip"/>
+  <text x="526" y="798" class="small">2º acesso: endereço físico final do dado</text>
+  <text x="526" y="824" class="mono-small green">0x80 * 0x1000 + 0x3FD = 0x803FD</text>
+
+  <!-- Legend -->
+  <rect x="48" y="856" width="1302" height="34" rx="14" fill="#ffffff" stroke="#d7e4f2" stroke-width="1.4"/>
+  <circle cx="82" cy="873" r="7" fill="#ff6b6b"/>
+  <text x="100" y="878" class="small">Tabela: molduras 0-127.</text>
+  <circle cx="312" cy="873" r="7" fill="#2f80ed"/>
+  <text x="330" y="878" class="small">Primeira moldura livre: 128 = 0x80.</text>
+  <circle cx="654" cy="873" r="7" fill="#70c48f"/>
+  <text x="672" y="878" class="small">Offset e copiado: página muda, offset permanece.</text>
+</svg>

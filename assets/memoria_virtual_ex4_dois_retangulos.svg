@@ -1,0 +1,212 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1120" viewBox="0 0 1800 1120" role="img" aria-labelledby="title desc">
+  <title id="title">Memória virtual e física em páginação de dois níveis</title>
+  <desc id="desc">Dois retangulos mostram memória virtual com páginas e índices, e memória física com molduras ocupadas por tabelas e dados, explicando página, entrada, tabela e moldura.</desc>
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7fbff"/>
+      <stop offset="100%" stop-color="#edf5ff"/>
+    </linearGradient>
+    <linearGradient id="virtual" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#edf7ff"/>
+      <stop offset="100%" stop-color="#ffffff"/>
+    </linearGradient>
+    <linearGradient id="physical" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f6fff5"/>
+      <stop offset="100%" stop-color="#ffffff"/>
+    </linearGradient>
+    <linearGradient id="page" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2f80ed"/>
+      <stop offset="100%" stop-color="#9fd2ff"/>
+    </linearGradient>
+    <linearGradient id="l1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffd166"/>
+      <stop offset="100%" stop-color="#fff2bf"/>
+    </linearGradient>
+    <linearGradient id="l2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ef476f"/>
+      <stop offset="100%" stop-color="#ffc2d1"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#12344f" flood-opacity="0.12"/>
+    </filter>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#245d95"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#c9184a"/>
+    </marker>
+    <style>
+      .title { font: 700 34px Georgia, serif; fill: #102033; }
+      .subtitle { font: 500 18px Arial, sans-serif; fill: #4c6375; }
+      .section { font: 700 22px Arial, sans-serif; fill: #17324d; }
+      .label { font: 700 15px Arial, sans-serif; fill: #274159; }
+      .small { font: 500 14px Arial, sans-serif; fill: #4e6376; }
+      .tiny { font: 500 13px Arial, sans-serif; fill: #5f7283; }
+      .mono { font: 700 18px 'DejaVu Sans Mono', Consolas, monospace; fill: #102033; }
+      .mono-small { font: 700 15px 'DejaVu Sans Mono', Consolas, monospace; fill: #1f3448; }
+      .blue { fill: #1464b4; }
+      .red { fill: #c9184a; }
+      .yellow { fill: #9a6400; }
+      .green { fill: #137333; }
+      .panel { filter: url(#shadow); }
+      .outer { stroke: #17324d; stroke-width: 2.4; }
+      .chip { fill: #ffffff; stroke: #d2e2f0; stroke-width: 1.4; }
+      .arrow { stroke: #245d95; stroke-width: 2.8; fill: none; marker-end: url(#arrowBlue); }
+      .arrow-red { stroke: #c9184a; stroke-width: 2.8; fill: none; marker-end: url(#arrowRed); }
+      .dash { stroke: #7aa7d9; stroke-width: 2.2; fill: none; stroke-dasharray: 8 8; marker-end: url(#arrowBlue); }
+    </style>
+  </defs>
+
+  <rect width="1800" height="1120" fill="url(#bg)"/>
+  <text x="72" y="58" class="title">Dois mundos: memória virtual e memória física</text>
+  <text x="72" y="90" class="subtitle">Exercicio 4: 6144 páginas de dados, páginação em 2 níveis</text>
+
+  <!-- Concept strip -->
+  <rect x="72" y="122" width="1656" height="86" rx="24" fill="#ffffff" stroke="#d7e4f2" stroke-width="1.4" filter="url(#shadow)"/>
+  <text x="104" y="154" class="label">Conceito-chave: página</text>
+  <text x="104" y="180" class="small">Página e lógica/virtual: uma fatia do endereço que o processó enxerga. Aqui, página = 4 KB.</text>
+  <text x="990" y="154" class="label">Conceito-chave: moldura</text>
+  <text x="990" y="180" class="small">Moldura é física/real: uma fatia da RAM e a unidade mínima de alocação. Aqui, moldura = 4 KB.</text>
+
+  <!-- Virtual memory rectangle -->
+  <g class="panel">
+    <rect x="72" y="244" width="760" height="650" rx="34" fill="url(#virtual)" class="outer"/>
+  </g>
+  <text x="112" y="292" class="section">Memória virtual</text>
+  <text x="112" y="320" class="small">Mundo lógico: endereços e páginas que o processó enxerga</text>
+
+  <!-- Virtual address split -->
+  <rect x="120" y="354" width="664" height="90" rx="20" fill="#ffffff" stroke="#cfe0f0" stroke-width="1.6"/>
+  <text x="152" y="382" class="label">Endereço virtual</text>
+  <rect x="148" y="398" width="188" height="30" rx="10" fill="#fff3cf" stroke="#d99a00"/>
+  <rect x="356" y="398" width="172" height="30" rx="10" fill="#ffe2ea" stroke="#e03161"/>
+  <rect x="548" y="398" width="204" height="30" rx="10" fill="#eaf4ff" stroke="#1d70c9"/>
+  <text x="242" y="418" text-anchor="middle" class="mono-small yellow">índice L1: 15 bits</text>
+  <text x="442" y="418" text-anchor="middle" class="mono-small red">índice L2: 10 bits</text>
+  <text x="650" y="418" text-anchor="middle" class="mono-small blue">offset: 12 bits</text>
+
+  <!-- Virtual pages -->
+  <rect x="120" y="480" width="664" height="360" rx="26" fill="#ffffff" stroke="#cfe0f0" stroke-width="1.6"/>
+  <text x="152" y="512" class="label">Páginas virtuais de dados que queremos mapear</text>
+  <text x="152" y="538" class="small">6144 páginas = 6 grupos de 1024 páginas</text>
+  <text x="152" y="562" class="small">1024 vem de: página de tabela 4 KB / ponteiro 4 B = 1024 entradas</text>
+
+  <g id="virtual-page-groups">
+    <rect x="152" y="594" width="184" height="72" rx="18" fill="url(#page)" stroke="#1464b4" stroke-width="2.4"/>
+    <text x="244" y="624" text-anchor="middle" class="mono-small" fill="#ffffff">1024 páginas</text>
+    <text x="244" y="648" text-anchor="middle" class="tiny" fill="#ffffff">grupo 0</text>
+
+    <rect x="360" y="594" width="184" height="72" rx="18" fill="url(#page)" stroke="#1464b4" stroke-width="2.4"/>
+    <text x="452" y="624" text-anchor="middle" class="mono-small" fill="#ffffff">1024 páginas</text>
+    <text x="452" y="648" text-anchor="middle" class="tiny" fill="#ffffff">grupo 1</text>
+
+    <rect x="568" y="594" width="184" height="72" rx="18" fill="url(#page)" stroke="#1464b4" stroke-width="2.4"/>
+    <text x="660" y="624" text-anchor="middle" class="mono-small" fill="#ffffff">1024 páginas</text>
+    <text x="660" y="648" text-anchor="middle" class="tiny" fill="#ffffff">grupo 2</text>
+
+    <rect x="152" y="698" width="184" height="72" rx="18" fill="url(#page)" stroke="#1464b4" stroke-width="2.4"/>
+    <text x="244" y="728" text-anchor="middle" class="mono-small" fill="#ffffff">1024 páginas</text>
+    <text x="244" y="752" text-anchor="middle" class="tiny" fill="#ffffff">grupo 3</text>
+
+    <rect x="360" y="698" width="184" height="72" rx="18" fill="url(#page)" stroke="#1464b4" stroke-width="2.4"/>
+    <text x="452" y="728" text-anchor="middle" class="mono-small" fill="#ffffff">1024 páginas</text>
+    <text x="452" y="752" text-anchor="middle" class="tiny" fill="#ffffff">grupo 4</text>
+
+    <rect x="568" y="698" width="184" height="72" rx="18" fill="url(#page)" stroke="#1464b4" stroke-width="2.4"/>
+    <text x="660" y="728" text-anchor="middle" class="mono-small" fill="#ffffff">1024 páginas</text>
+    <text x="660" y="752" text-anchor="middle" class="tiny" fill="#ffffff">grupo 5</text>
+  </g>
+
+  <rect x="152" y="802" width="600" height="38" rx="14" fill="#f2f8ff" stroke="#b8d5ef"/>
+  <text x="452" y="826" text-anchor="middle" class="mono-small blue">1 grupo virtual de 1024 páginas precisa de 1 tabela L2</text>
+
+  <!-- Physical memory rectangle -->
+  <g class="panel">
+    <rect x="968" y="244" width="760" height="650" rx="34" fill="url(#physical)" class="outer"/>
+  </g>
+  <text x="1008" y="292" class="section">Memória física</text>
+  <text x="1008" y="320" class="small">Mundo real/RAM: molduras físicas guardam tabelas e dados</text>
+
+  <!-- Physical frames area -->
+  <rect x="1016" y="354" width="664" height="486" rx="26" fill="#ffffff" stroke="#cfe0f0" stroke-width="1.6"/>
+  <text x="1048" y="388" class="label">Molduras físicas</text>
+  <text x="1048" y="414" class="small">512 MB / 4 KB = 2^17 molduras. Cada moldura tem 4 KB.</text>
+
+  <!-- L1 frame -->
+  <rect x="1048" y="450" width="600" height="86" rx="18" fill="url(#l1)" stroke="#d99a00" stroke-width="2.6"/>
+  <text x="1076" y="478" class="label">1 moldura para a tabela de 1º nível</text>
+  <text x="1076" y="502" class="mono-small yellow">6 entradas * 4 B = 24 B usados</text>
+  <text x="1076" y="524" class="small">ocupa 4 KB porque a moldura é a unidade mínima</text>
+
+  <!-- L2 frames -->
+  <rect x="1048" y="562" width="186" height="64" rx="16" fill="url(#l2)" stroke="#e03161" stroke-width="2.4"/>
+  <text x="1141" y="589" text-anchor="middle" class="mono-small" fill="#ffffff">moldura L2 #0</text>
+  <text x="1141" y="611" text-anchor="middle" class="tiny" fill="#ffffff">1024 entradas</text>
+
+  <rect x="1255" y="562" width="186" height="64" rx="16" fill="url(#l2)" stroke="#e03161" stroke-width="2.4"/>
+  <text x="1348" y="589" text-anchor="middle" class="mono-small" fill="#ffffff">moldura L2 #1</text>
+  <text x="1348" y="611" text-anchor="middle" class="tiny" fill="#ffffff">1024 entradas</text>
+
+  <rect x="1462" y="562" width="186" height="64" rx="16" fill="url(#l2)" stroke="#e03161" stroke-width="2.4"/>
+  <text x="1555" y="589" text-anchor="middle" class="mono-small" fill="#ffffff">moldura L2 #2</text>
+  <text x="1555" y="611" text-anchor="middle" class="tiny" fill="#ffffff">1024 entradas</text>
+
+  <rect x="1048" y="646" width="186" height="64" rx="16" fill="url(#l2)" stroke="#e03161" stroke-width="2.4"/>
+  <text x="1141" y="673" text-anchor="middle" class="mono-small" fill="#ffffff">moldura L2 #3</text>
+  <text x="1141" y="695" text-anchor="middle" class="tiny" fill="#ffffff">1024 entradas</text>
+
+  <rect x="1255" y="646" width="186" height="64" rx="16" fill="url(#l2)" stroke="#e03161" stroke-width="2.4"/>
+  <text x="1348" y="673" text-anchor="middle" class="mono-small" fill="#ffffff">moldura L2 #4</text>
+  <text x="1348" y="695" text-anchor="middle" class="tiny" fill="#ffffff">1024 entradas</text>
+
+  <rect x="1462" y="646" width="186" height="64" rx="16" fill="url(#l2)" stroke="#e03161" stroke-width="2.4"/>
+  <text x="1555" y="673" text-anchor="middle" class="mono-small" fill="#ffffff">moldura L2 #5</text>
+  <text x="1555" y="695" text-anchor="middle" class="tiny" fill="#ffffff">1024 entradas</text>
+
+  <!-- data frames -->
+  <rect x="1048" y="734" width="600" height="60" rx="18" fill="url(#page)" stroke="#1464b4" stroke-width="2.6"/>
+  <text x="1348" y="760" text-anchor="middle" class="label" fill="#ffffff">Molduras de dados</text>
+  <text x="1348" y="782" text-anchor="middle" class="mono-small" fill="#ffffff">6144 páginas virtuais mapeadas para molduras físicas</text>
+
+  <rect x="1096" y="808" width="504" height="42" rx="14" fill="#f2fff6" stroke="#a9dfbf" stroke-width="1.5"/>
+  <text x="1348" y="835" text-anchor="middle" class="mono-small green">Tabela: 1 L1 + 6 L2 = 7 molduras</text>
+
+  <!-- translation arrows between worlds -->
+  <rect x="832" y="458" width="136" height="248" rx="26" fill="#ffffff" stroke="#d7e4f2" stroke-width="1.4" filter="url(#shadow)"/>
+  <text x="900" y="492" text-anchor="middle" class="label">Tabela de</text>
+  <text x="900" y="514" text-anchor="middle" class="label">páginas</text>
+  <text x="900" y="548" text-anchor="middle" class="tiny">não e virtual:</text>
+  <text x="900" y="568" text-anchor="middle" class="tiny">fica guardada</text>
+  <text x="900" y="588" text-anchor="middle" class="tiny">em molduras</text>
+  <text x="900" y="608" text-anchor="middle" class="tiny">físicas</text>
+  <text x="900" y="650" text-anchor="middle" class="mono-small red">L1 + L2</text>
+
+  <path d="M752 612 C790 612, 802 590, 832 582" class="arrow-red"/>
+  <text x="790" y="566" text-anchor="middle" class="small red">índices</text>
+
+  <path d="M968 582 C1000 582, 1016 586, 1048 586" class="arrow-red"/>
+  <text x="1008" y="566" text-anchor="middle" class="small red">localiza L2</text>
+
+  <path d="M752 802 C798 802, 814 692, 846 676" class="arrow"/>
+  <text x="792" y="754" text-anchor="middle" class="small blue">página virtual</text>
+
+  <path d="M954 676 C992 700, 1014 748, 1048 776" class="arrow"/>
+  <text x="1014" y="724" text-anchor="middle" class="small blue">moldura real</text>
+
+  <!-- explanation cards bottom -->
+  <rect x="72" y="940" width="520" height="112" rx="22" fill="#ffffff" stroke="#d7e4f2" stroke-width="1.4"/>
+  <text x="104" y="970" class="label">Página</text>
+  <text x="104" y="996" class="small">Unidade lógica do espaço virtual. O programa acessa páginas.</text>
+  <text x="104" y="1018" class="small">O offset escolhe um byte dentro da página virtual.</text>
+
+  <rect x="640" y="940" width="520" height="112" rx="22" fill="#ffffff" stroke="#d7e4f2" stroke-width="1.4"/>
+  <text x="672" y="970" class="label">Entrada e tabela</text>
+  <text x="672" y="996" class="small">Entrada e uma linha da tabela. Aqui cada entrada tem 4 bytes.</text>
+  <text x="672" y="1018" class="small">A tabela faz a tradução: página virtual -&gt; moldura física.</text>
+
+  <rect x="1208" y="940" width="520" height="112" rx="22" fill="#ffffff" stroke="#d7e4f2" stroke-width="1.4"/>
+  <text x="1240" y="970" class="label">Moldura</text>
+  <text x="1240" y="996" class="small">Unidade física/real da RAM e unidade mínima de alocação.</text>
+  <text x="1240" y="1018" class="mono-small green">L1 subutiliza: usa 24 B, mas ocupa 4 KB.</text>
+</svg>

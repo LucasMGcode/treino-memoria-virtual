@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Páginação em 2 níveis para X páginas de dados</title>
+  <desc id="desc">Diagrama didatico mostrando como calcular o número mínimo de molduras da tabela de páginas para 6144 páginas de dados em páginação de dois níveis.</desc>
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fbff"/>
+      <stop offset="100%" stop-color="#eef5ff"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.98"/>
+      <stop offset="100%" stop-color="#f4f8ff" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="l1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffd166"/>
+      <stop offset="100%" stop-color="#fff2bf"/>
+    </linearGradient>
+    <linearGradient id="l2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ef476f"/>
+      <stop offset="100%" stop-color="#ffb3c4"/>
+    </linearGradient>
+    <linearGradient id="data" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2f80ed"/>
+      <stop offset="100%" stop-color="#a6d4ff"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#1b3a57" flood-opacity="0.13"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#255f99"/>
+    </marker>
+    <style>
+      .title { font: 700 34px Georgia, serif; fill: #102033; }
+      .subtitle { font: 500 18px Arial, sans-serif; fill: #476070; }
+      .section { font: 700 20px Arial, sans-serif; fill: #17324d; }
+      .label { font: 600 15px Arial, sans-serif; fill: #274159; }
+      .small { font: 500 13px Arial, sans-serif; fill: #4e6376; }
+      .mono { font: 700 18px 'DejaVu Sans Mono', Consolas, monospace; fill: #102033; }
+      .mono-small { font: 700 14px 'DejaVu Sans Mono', Consolas, monospace; fill: #23374a; }
+      .yellow { fill: #9a6400; }
+      .red { fill: #c9184a; }
+      .blue { fill: #1464b4; }
+      .green { fill: #137333; }
+      .muted { fill: #6d7f8f; }
+      .panel { fill: url(#panel); stroke: #d7e4f2; stroke-width: 1.5; filter: url(#shadow); }
+      .chip { fill: #ffffff; stroke: #d2e2f0; stroke-width: 1.4; }
+      .field { stroke: #17324d; stroke-width: 2; fill: #ffffff; }
+      .field-yellow { stroke: #d99a00; stroke-width: 2.6; fill: #fffaf0; }
+      .field-red { stroke: #e03161; stroke-width: 2.6; fill: #fff4f7; }
+      .field-blue { stroke: #1d70c9; stroke-width: 2.6; fill: #f0f7ff; }
+      .arrow { stroke: #255f99; stroke-width: 2.8; fill: none; marker-end: url(#arrow); }
+      .arrow-soft { stroke: #7aa7d9; stroke-width: 2.2; fill: none; marker-end: url(#arrow); stroke-dasharray: 8 8; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <text x="64" y="56" class="title">Páginação em 2 níveis: quando só X páginas de dados existem</text>
+  <text x="64" y="88" class="subtitle">Exemplo: 6144 páginas de dados, virtual 128 GB, física 512 MB, página 4 KB</text>
+
+  <!-- Top left: fields -->
+  <rect x="56" y="128" width="700" height="310" rx="28" class="panel"/>
+  <text x="88" y="170" class="section">1. Campos do sistema</text>
+  <text x="88" y="202" class="small">Virtual: 128 GB = 2^37. Física: 512 MB = 2^29. Página: 4 KB = 2^12.</text>
+
+  <rect x="96" y="232" width="600" height="80" rx="20" class="field"/>
+  <line x1="276" y1="232" x2="276" y2="312" stroke="#d99a00" stroke-width="2.6"/>
+  <line x1="468" y1="232" x2="468" y2="312" stroke="#e03161" stroke-width="2.6"/>
+  <text x="186" y="265" text-anchor="middle" class="mono yellow">15</text>
+  <text x="372" y="265" text-anchor="middle" class="mono red">10</text>
+  <text x="582" y="265" text-anchor="middle" class="mono blue">12</text>
+  <text x="186" y="294" text-anchor="middle" class="small">1º nível</text>
+  <text x="372" y="294" text-anchor="middle" class="small">2º nível</text>
+  <text x="582" y="294" text-anchor="middle" class="small">offset</text>
+
+  <rect x="96" y="344" width="600" height="58" rx="18" class="chip"/>
+  <text x="120" y="369" class="small">Memória física: 2^29 / 2^12 = 2^17 molduras.</text>
+  <text x="120" y="391" class="mono-small">17 bits de moldura =&gt; ponteiro de 4 bytes</text>
+
+  <!-- Top right: capacity per L2 -->
+  <rect x="796" y="128" width="748" height="310" rx="28" class="panel"/>
+  <text x="828" y="170" class="section">2. Quantas páginas cada tabela cobre?</text>
+
+  <rect x="828" y="198" width="324" height="72" rx="18" class="chip"/>
+  <text x="852" y="226" class="small">Tamanho da página de tabela</text>
+  <text x="852" y="252" class="mono-small">4 KB = 4096 bytes</text>
+
+  <rect x="1184" y="198" width="324" height="72" rx="18" class="chip"/>
+  <text x="1208" y="226" class="small">Tamanho do ponteiro</text>
+  <text x="1208" y="252" class="mono-small">4 bytes</text>
+
+  <rect x="828" y="292" width="324" height="82" rx="18" class="chip"/>
+  <text x="852" y="320" class="small">Entradas por tabela L2</text>
+  <text x="852" y="346" class="mono-small red">4096 / 4 = 1024 = 2^10</text>
+  <text x="852" y="365" class="small">cada entrada mapeia 1 página de dados</text>
+
+  <rect x="1184" y="292" width="324" height="82" rx="18" class="chip"/>
+  <text x="1208" y="320" class="small">Páginas de dados pedidas</text>
+  <text x="1208" y="346" class="mono-small blue">6144 páginas</text>
+  <text x="1208" y="365" class="small">não precisa mapear tudo</text>
+
+  <rect x="1022" y="392" width="316" height="52" rx="18" fill="#f2fff6" stroke="#a9dfbf" stroke-width="1.6"/>
+  <text x="1180" y="424" text-anchor="middle" class="mono-small green">6144 / 1024 = 6 tabelas L2</text>
+
+  <!-- Middle: visual grouping -->
+  <rect x="56" y="478" width="940" height="360" rx="28" class="panel"/>
+  <text x="88" y="520" class="section">3. Ideia visual: dividir as páginas de dados em grupos</text>
+
+  <rect x="128" y="562" width="756" height="72" rx="20" class="field-blue"/>
+  <text x="506" y="591" text-anchor="middle" class="small">6144 páginas de dados</text>
+  <text x="506" y="616" text-anchor="middle" class="mono-small blue">6 grupos de 1024 páginas</text>
+
+  <!-- Six centered groups -->
+  <g id="step3-groups">
+    <rect x="128" y="688" width="104" height="66" rx="16" fill="url(#data)" stroke="#1464b4" stroke-width="2.4"/>
+    <text x="180" y="714" text-anchor="middle" class="mono-small" fill="#ffffff">1024</text>
+    <text x="180" y="736" text-anchor="middle" class="small" fill="#ffffff">páginas</text>
+
+    <rect x="260" y="688" width="104" height="66" rx="16" fill="url(#data)" stroke="#1464b4" stroke-width="2.4"/>
+    <text x="312" y="714" text-anchor="middle" class="mono-small" fill="#ffffff">1024</text>
+    <text x="312" y="736" text-anchor="middle" class="small" fill="#ffffff">páginas</text>
+
+    <rect x="392" y="688" width="104" height="66" rx="16" fill="url(#data)" stroke="#1464b4" stroke-width="2.4"/>
+    <text x="444" y="714" text-anchor="middle" class="mono-small" fill="#ffffff">1024</text>
+    <text x="444" y="736" text-anchor="middle" class="small" fill="#ffffff">páginas</text>
+
+    <rect x="524" y="688" width="104" height="66" rx="16" fill="url(#data)" stroke="#1464b4" stroke-width="2.4"/>
+    <text x="576" y="714" text-anchor="middle" class="mono-small" fill="#ffffff">1024</text>
+    <text x="576" y="736" text-anchor="middle" class="small" fill="#ffffff">páginas</text>
+
+    <rect x="656" y="688" width="104" height="66" rx="16" fill="url(#data)" stroke="#1464b4" stroke-width="2.4"/>
+    <text x="708" y="714" text-anchor="middle" class="mono-small" fill="#ffffff">1024</text>
+    <text x="708" y="736" text-anchor="middle" class="small" fill="#ffffff">páginas</text>
+
+    <rect x="788" y="688" width="104" height="66" rx="16" fill="url(#data)" stroke="#1464b4" stroke-width="2.4"/>
+    <text x="840" y="714" text-anchor="middle" class="mono-small" fill="#ffffff">1024</text>
+    <text x="840" y="736" text-anchor="middle" class="small" fill="#ffffff">páginas</text>
+  </g>
+
+  <path d="M506 634 L506 658" class="arrow-soft"/>
+  <path d="M180 658 L840 658" stroke="#7aa7d9" stroke-width="2.2" fill="none" stroke-dasharray="8 8"/>
+  <path d="M180 658 L180 688" class="arrow-soft"/>
+  <path d="M312 658 L312 688" class="arrow-soft"/>
+  <path d="M444 658 L444 688" class="arrow-soft"/>
+  <path d="M576 658 L576 688" class="arrow-soft"/>
+  <path d="M708 658 L708 688" class="arrow-soft"/>
+  <path d="M840 658 L840 688" class="arrow-soft"/>
+
+  <rect x="128" y="782" width="756" height="46" rx="16" fill="#ffffff" stroke="#d2e2f0" stroke-width="1.4"/>
+  <text x="506" y="811" text-anchor="middle" class="small">Cada grupo exige 1 tabela L2. Portanto, 6 grupos exigem 6 molduras de segundo nível.</text>
+
+  <!-- Right: physical memory accounting -->
+  <rect x="1036" y="478" width="508" height="360" rx="28" class="panel"/>
+  <text x="1068" y="520" class="section">4. Molduras ocupadas pela tabela</text>
+
+  <rect x="1076" y="560" width="430" height="64" rx="18" fill="url(#l2)" stroke="#e03161" stroke-width="2.4"/>
+  <text x="1100" y="588" class="small" fill="#ffffff">Segundo nível</text>
+  <text x="1100" y="612" class="mono-small" fill="#ffffff">6 tabelas L2 * 1 moldura = 6 molduras</text>
+
+  <rect x="1076" y="648" width="430" height="64" rx="18" fill="url(#l1)" stroke="#d99a00" stroke-width="2.4"/>
+  <text x="1100" y="676" class="small">Primeiro nível</text>
+  <text x="1100" y="700" class="mono-small yellow">6 entradas * 4 bytes = 24 B =&gt; 1 moldura</text>
+
+  <rect x="1076" y="736" width="430" height="64" rx="18" fill="#f2fff6" stroke="#a9dfbf" stroke-width="1.8"/>
+  <text x="1100" y="764" class="small">Total mínimo</text>
+  <text x="1100" y="788" class="mono-small green">6 + 1 = 7 molduras</text>
+
+  <text x="1068" y="830" class="small muted">O primeiro nível tambem ocupa uma moldura inteira mesmo usando poucos bytes.</text>
+
+  <!-- Legend -->
+  <rect x="56" y="872" width="1488" height="72" rx="22" fill="#ffffff" stroke="#d7e4f2" stroke-width="1.4"/>
+  <circle cx="94" cy="902" r="8" fill="#2f80ed"/>
+  <text x="114" y="907" class="small">Cada bloco azul representa 1024 páginas de dados mapeadas por uma tabela L2.</text>
+  <circle cx="664" cy="902" r="8" fill="#ef476f"/>
+  <text x="684" y="907" class="small">L2: uma moldura por tabela de segundo nível.</text>
+  <circle cx="1068" cy="902" r="8" fill="#ffd166"/>
+  <text x="1088" y="907" class="small">L1: uma moldura para guardar ponteiros para as tabelas L2 usadas.</text>
+  <text x="94" y="930" class="small muted">Regra da prova: se uma estrutura usa uma fracao de moldura, conte 1 moldura.</text>
+</svg>

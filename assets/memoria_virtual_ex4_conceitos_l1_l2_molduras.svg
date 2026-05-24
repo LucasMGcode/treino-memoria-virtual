@@ -1,0 +1,207 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="1050" viewBox="0 0 1700 1050" role="img" aria-labelledby="title desc">
+  <title id="title">Exercicio 4 - Conceitos de páginação em 2 níveis</title>
+  <desc id="desc">Diagrama conceitual mostrando endereço virtual, entradas de tabela, tabelas de primeiro e segundo nível armazenadas em molduras físicas e cálculo do total mínimo.</desc>
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7fbff"/>
+      <stop offset="100%" stop-color="#edf5ff"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f4f8ff"/>
+    </linearGradient>
+    <linearGradient id="l1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffe49a"/>
+      <stop offset="100%" stop-color="#fff6d6"/>
+    </linearGradient>
+    <linearGradient id="l2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ff6b93"/>
+      <stop offset="100%" stop-color="#ffd1dc"/>
+    </linearGradient>
+    <linearGradient id="data" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2f80ed"/>
+      <stop offset="100%" stop-color="#9fd2ff"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#12344f" flood-opacity="0.13"/>
+    </filter>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#245d95"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#c9184a"/>
+    </marker>
+    <style>
+      .title { font: 700 34px Georgia, serif; fill: #102033; }
+      .subtitle { font: 500 18px Arial, sans-serif; fill: #4c6375; }
+      .panel-title { font: 700 21px Arial, sans-serif; fill: #17324d; }
+      .label { font: 600 15px Arial, sans-serif; fill: #274159; }
+      .small { font: 500 13px Arial, sans-serif; fill: #4e6376; }
+      .tiny { font: 500 12px Arial, sans-serif; fill: #5f7283; }
+      .mono { font: 700 18px 'DejaVu Sans Mono', Consolas, monospace; fill: #102033; }
+      .mono-small { font: 700 14px 'DejaVu Sans Mono', Consolas, monospace; fill: #1f3448; }
+      .yellow { fill: #9a6400; }
+      .red { fill: #c9184a; }
+      .blue { fill: #1464b4; }
+      .green { fill: #137333; }
+      .panel { fill: url(#card); stroke: #d7e4f2; stroke-width: 1.5; filter: url(#shadow); }
+      .chip { fill: #ffffff; stroke: #d2e2f0; stroke-width: 1.4; }
+      .field { fill: #ffffff; stroke: #17324d; stroke-width: 2; }
+      .field-l1 { fill: #fff9e8; stroke: #d99a00; stroke-width: 2.5; }
+      .field-l2 { fill: #fff3f7; stroke: #e03161; stroke-width: 2.5; }
+      .field-off { fill: #f0f7ff; stroke: #1d70c9; stroke-width: 2.5; }
+      .arrow { stroke: #245d95; stroke-width: 2.8; fill: none; marker-end: url(#arrowBlue); }
+      .arrow-red { stroke: #c9184a; stroke-width: 2.8; fill: none; marker-end: url(#arrowRed); }
+      .dash { stroke: #7aa7d9; stroke-width: 2.2; fill: none; stroke-dasharray: 8 8; marker-end: url(#arrowBlue); }
+    </style>
+  </defs>
+
+  <rect width="1700" height="1050" fill="url(#bg)"/>
+  <text x="64" y="58" class="title">Exercicio 4: o que são entradas, tabelas e molduras?</text>
+  <text x="64" y="90" class="subtitle">6144 páginas de dados, virtual 128 GB, física 512 MB, página 4 KB, páginação em 2 níveis</text>
+
+  <!-- 1. Address panel -->
+  <rect x="56" y="128" width="520" height="358" rx="28" class="panel"/>
+  <text x="88" y="170" class="panel-title">1. Bits pertencem ao endereço virtual</text>
+  <text x="88" y="200" class="small">Eles apenas escolhem caminhos dentro das tabelas.</text>
+
+  <rect x="88" y="232" width="430" height="78" rx="18" class="field"/>
+  <line x1="232" y1="232" x2="232" y2="310" stroke="#d99a00" stroke-width="2.5"/>
+  <line x1="364" y1="232" x2="364" y2="310" stroke="#e03161" stroke-width="2.5"/>
+  <text x="160" y="264" text-anchor="middle" class="mono yellow">15</text>
+  <text x="298" y="264" text-anchor="middle" class="mono red">10</text>
+  <text x="441" y="264" text-anchor="middle" class="mono blue">12</text>
+  <text x="160" y="294" text-anchor="middle" class="small">índice L1</text>
+  <text x="298" y="294" text-anchor="middle" class="small">índice L2</text>
+  <text x="441" y="294" text-anchor="middle" class="small">offset</text>
+
+  <rect x="88" y="340" width="430" height="108" rx="18" class="chip"/>
+  <text x="112" y="367" class="label">Como chegou nisso?</text>
+  <text x="112" y="393" class="mono-small">128 GB = 2^37</text>
+  <text x="112" y="417" class="mono-small">offset = log2(4 KB) = 12</text>
+  <text x="112" y="441" class="mono-small">página virtual = 37 - 12 = 25 bits</text>
+
+  <!-- 2. Entry/table panel -->
+  <rect x="620" y="128" width="504" height="358" rx="28" class="panel"/>
+  <text x="652" y="170" class="panel-title">2. Entrada = uma linha da tabela</text>
+  <text x="652" y="200" class="small">Cada entrada guarda um ponteiro para uma moldura.</text>
+
+  <rect x="652" y="232" width="200" height="72" rx="16" class="field-off"/>
+  <text x="752" y="259" text-anchor="middle" class="small">Memória física</text>
+  <text x="752" y="284" text-anchor="middle" class="mono blue">512 MB = 2^29</text>
+
+  <rect x="884" y="232" width="208" height="72" rx="16" class="field-off"/>
+  <text x="988" y="259" text-anchor="middle" class="small">Molduras físicas</text>
+  <text x="988" y="284" text-anchor="middle" class="mono blue">2^29 / 2^12 = 2^17</text>
+
+  <path d="M852 268 C864 268, 872 268, 884 268" class="arrow"/>
+
+  <rect x="652" y="332" width="440" height="116" rx="18" class="chip"/>
+  <text x="676" y="360" class="label">Tamanho da entrada no exercicio</text>
+  <text x="676" y="386" class="mono-small">17 bits para identificar uma moldura</text>
+  <text x="676" y="410" class="mono-small">convencao do professor: 17+ bits =&gt; 4 bytes</text>
+  <text x="676" y="434" class="mono-small red">ponteiro = 4 bytes = 2^2 bytes, não 2^4</text>
+
+  <!-- 3. L2 capacity panel -->
+  <rect x="1168" y="128" width="476" height="358" rx="28" class="panel"/>
+  <text x="1200" y="170" class="panel-title">3. Uma tabela L2 ocupa 1 moldura</text>
+  <text x="1200" y="200" class="small">Logo, ela tem 4 KB para guardar entradas.</text>
+
+  <rect x="1200" y="232" width="184" height="72" rx="16" class="field-l2"/>
+  <text x="1292" y="259" text-anchor="middle" class="small">1 tabela L2</text>
+  <text x="1292" y="284" text-anchor="middle" class="mono red">4 KB</text>
+
+  <rect x="1420" y="232" width="184" height="72" rx="16" class="field-l2"/>
+  <text x="1512" y="259" text-anchor="middle" class="small">cada entrada</text>
+  <text x="1512" y="284" text-anchor="middle" class="mono red">4 bytes</text>
+
+  <path d="M1384 268 C1396 268, 1408 268, 1420 268" class="arrow-red"/>
+
+  <rect x="1200" y="334" width="404" height="114" rx="18" class="chip"/>
+  <text x="1224" y="362" class="label">Entradas que cabem na tabela</text>
+  <text x="1224" y="388" class="mono-small red">4 KB / 4 bytes = 2^12 / 2^2</text>
+  <text x="1224" y="414" class="mono-small red">= 2^10 = 1024 entradas</text>
+  <text x="1224" y="438" class="small">Por issó o índice L2 usa 10 bits.</text>
+
+  <!-- 4. Mapping visual -->
+  <rect x="56" y="528" width="1068" height="344" rx="28" class="panel"/>
+  <text x="88" y="570" class="panel-title">4. O objetivo não e mapear tudo: são só 6144 páginas de dados</text>
+
+  <rect x="88" y="608" width="290" height="212" rx="22" fill="url(#l1)" stroke="#d99a00" stroke-width="2.6"/>
+  <text x="233" y="638" text-anchor="middle" class="label">Tabela L1</text>
+  <text x="233" y="662" text-anchor="middle" class="small">vive em 1 moldura física</text>
+  <rect x="122" y="684" width="222" height="26" rx="8" fill="#ffffff" stroke="#d99a00"/>
+  <text x="138" y="703" class="tiny">entrada 0 -&gt; tabela L2 #0</text>
+  <rect x="122" y="716" width="222" height="26" rx="8" fill="#ffffff" stroke="#d99a00"/>
+  <text x="138" y="735" class="tiny">entrada 1 -&gt; tabela L2 #1</text>
+  <rect x="122" y="748" width="222" height="26" rx="8" fill="#ffffff" stroke="#d99a00"/>
+  <text x="138" y="767" class="tiny">...</text>
+  <rect x="122" y="780" width="222" height="26" rx="8" fill="#ffffff" stroke="#d99a00"/>
+  <text x="138" y="799" class="tiny">entrada 5 -&gt; tabela L2 #5</text>
+
+  <path d="M378 714 C416 714, 426 714, 464 714" class="arrow"/>
+
+  <g id="six-l2-tables">
+    <rect x="464" y="612" width="92" height="84" rx="16" fill="url(#l2)" stroke="#e03161" stroke-width="2.3"/>
+    <text x="510" y="642" text-anchor="middle" class="mono-small" fill="#ffffff">L2 #0</text>
+    <text x="510" y="666" text-anchor="middle" class="small" fill="#ffffff">1024</text>
+    <text x="510" y="686" text-anchor="middle" class="tiny" fill="#ffffff">entradas</text>
+
+    <rect x="584" y="612" width="92" height="84" rx="16" fill="url(#l2)" stroke="#e03161" stroke-width="2.3"/>
+    <text x="630" y="642" text-anchor="middle" class="mono-small" fill="#ffffff">L2 #1</text>
+    <text x="630" y="666" text-anchor="middle" class="small" fill="#ffffff">1024</text>
+    <text x="630" y="686" text-anchor="middle" class="tiny" fill="#ffffff">entradas</text>
+
+    <rect x="704" y="612" width="92" height="84" rx="16" fill="url(#l2)" stroke="#e03161" stroke-width="2.3"/>
+    <text x="750" y="642" text-anchor="middle" class="mono-small" fill="#ffffff">L2 #2</text>
+    <text x="750" y="666" text-anchor="middle" class="small" fill="#ffffff">1024</text>
+    <text x="750" y="686" text-anchor="middle" class="tiny" fill="#ffffff">entradas</text>
+
+    <rect x="464" y="730" width="92" height="84" rx="16" fill="url(#l2)" stroke="#e03161" stroke-width="2.3"/>
+    <text x="510" y="760" text-anchor="middle" class="mono-small" fill="#ffffff">L2 #3</text>
+    <text x="510" y="784" text-anchor="middle" class="small" fill="#ffffff">1024</text>
+    <text x="510" y="804" text-anchor="middle" class="tiny" fill="#ffffff">entradas</text>
+
+    <rect x="584" y="730" width="92" height="84" rx="16" fill="url(#l2)" stroke="#e03161" stroke-width="2.3"/>
+    <text x="630" y="760" text-anchor="middle" class="mono-small" fill="#ffffff">L2 #4</text>
+    <text x="630" y="784" text-anchor="middle" class="small" fill="#ffffff">1024</text>
+    <text x="630" y="804" text-anchor="middle" class="tiny" fill="#ffffff">entradas</text>
+
+    <rect x="704" y="730" width="92" height="84" rx="16" fill="url(#l2)" stroke="#e03161" stroke-width="2.3"/>
+    <text x="750" y="760" text-anchor="middle" class="mono-small" fill="#ffffff">L2 #5</text>
+    <text x="750" y="784" text-anchor="middle" class="small" fill="#ffffff">1024</text>
+    <text x="750" y="804" text-anchor="middle" class="tiny" fill="#ffffff">entradas</text>
+  </g>
+
+  <path d="M796 714 C828 714, 840 714, 872 714" class="arrow-red"/>
+
+  <rect x="872" y="608" width="212" height="212" rx="22" fill="url(#data)" stroke="#1464b4" stroke-width="2.6"/>
+  <text x="978" y="646" text-anchor="middle" class="label" fill="#ffffff">Páginas de dados</text>
+  <text x="978" y="682" text-anchor="middle" class="mono" fill="#ffffff">6144</text>
+  <text x="978" y="710" text-anchor="middle" class="small" fill="#ffffff">6 * 1024 páginas</text>
+  <text x="978" y="756" text-anchor="middle" class="tiny" fill="#ffffff">Essas páginas tambem ocupam</text>
+  <text x="978" y="776" text-anchor="middle" class="tiny" fill="#ffffff">molduras físicas, mas não</text>
+  <text x="978" y="796" text-anchor="middle" class="tiny" fill="#ffffff">entram no custo da tabela.</text>
+
+  <!-- 5. Physical accounting -->
+  <rect x="1168" y="528" width="476" height="344" rx="28" class="panel"/>
+  <text x="1200" y="570" class="panel-title">5. Contar molduras da tabela</text>
+
+  <rect x="1200" y="610" width="404" height="64" rx="18" fill="url(#l2)" stroke="#e03161" stroke-width="2.4"/>
+  <text x="1224" y="638" class="small" fill="#ffffff">Segundo nível</text>
+  <text x="1224" y="662" class="mono-small" fill="#ffffff">6144 / 1024 = 6 tabelas = 6 molduras</text>
+
+  <rect x="1200" y="698" width="404" height="64" rx="18" fill="url(#l1)" stroke="#d99a00" stroke-width="2.4"/>
+  <text x="1224" y="726" class="small">Primeiro nível</text>
+  <text x="1224" y="750" class="mono-small yellow">6 entradas * 4 B = 24 B =&gt; 1 moldura</text>
+
+  <rect x="1200" y="786" width="404" height="64" rx="18" fill="#f2fff6" stroke="#a9dfbf" stroke-width="1.8"/>
+  <text x="1224" y="814" class="small">Resposta final</text>
+  <text x="1224" y="838" class="mono-small green">6 + 1 = 7 molduras de tabela</text>
+
+  <!-- bottom rule -->
+  <rect x="56" y="908" width="1588" height="72" rx="22" fill="#ffffff" stroke="#d7e4f2" stroke-width="1.4"/>
+  <text x="88" y="936" class="label">Regra mental</text>
+  <text x="88" y="960" class="small">Índices estao no endereço virtual. Tabelas são estruturas guardadas em molduras físicas. Entradas são linhas dessas tabelas. Molduras são os blocos reais da memória física.</text>
+</svg>
